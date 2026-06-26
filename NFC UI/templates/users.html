@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>Registered Users</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+<div class="box">
+
+<h2>Registered NFC Users</h2>
+
+<table border="1" width="100%">
+
+<tr>
+<th>UID</th>
+<th>Name</th>
+<th>Aadhar</th>
+<th>PAN</th>
+<th>Blood</th>
+<th>Phone</th>
+<th>Emergency</th>
+</tr>
+
+{% for user in users %}
+
+<tr>
+<td>{{ uid }}</td>
+<td>{{ user.name }}</td>
+<td>{{ user.aadhar }}</td>
+<td>{{ user.pan }}</td>
+<td>{{ user.blood }}</td>
+<td>{{ user.phone }}</td>
+<td>{{ user.emergency }}</td>
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+
+</body>
+</html>

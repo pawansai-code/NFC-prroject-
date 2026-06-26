@@ -1,0 +1,48 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Register Card</title>
+    <link rel="stylesheet" href="{% static 'nfc_app/style.css' %}">
+</head>
+
+<body>
+
+    <div class="box">
+
+        <h2>Register NFC Card</h2>
+
+        <form action="{% url 'register_user' %}" method="POST">
+            {% csrf_token %}
+
+            UID (scan card first)<br>
+            <input name="uid" required><br>
+
+            Name<br>
+            <input name="name" required><br>
+
+            Aadhar<br>
+            <input name="aadhar" required><br>
+
+            PAN<br>
+            <input name="pan" required><br>
+
+            Blood Group<br>
+            <input name="blood" required><br>
+
+            Phone<br>
+            <input name="phone" required><br>
+
+            Emergency Contact<br>
+            <input name="emergency" required><br>
+
+            <button type="submit">Register Card</button>
+
+        </form>
+
+    </div>
+
+</body>
+
+</html>

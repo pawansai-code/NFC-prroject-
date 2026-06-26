@@ -1,0 +1,59 @@
+{% extends 'nfc_app/base.html' %}
+
+{% block title %}Register NFC Card{% endblock %}
+{% block page_title %}Register Subject{% endblock %}
+
+{% block content %}
+<div class="modern-form">
+    <div style="background: rgba(79, 70, 229, 0.1); border-radius: 8px; padding: 15px; margin-bottom: 25px; border-left: 4px solid var(--primary-color);">
+        <i class="fa-solid fa-circle-info" style="color: var(--primary-color);"></i>
+        <span style="margin-left: 10px; font-size: 0.9rem;">Scan card first to get the UID, then fill the remaining details.</span>
+    </div>
+
+    <form action="{% url 'register_user' %}" method="POST">
+        {% csrf_token %}
+        <div class="form-group">
+            <label for="uid">NFC UID (Required)</label>
+            <input type="text" id="uid" name="uid" class="form-control" placeholder="E.g., 04:A2:X8:C4" required>
+        </div>
+        
+        <div class="form-group">
+            <label for="name">Full Name</label>
+            <input type="text" id="name" name="name" class="form-control" placeholder="John Doe" required>
+        </div>
+        
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+            <div class="form-group">
+                <label for="aadhar">Aadhar Number</label>
+                <input type="text" id="aadhar" name="aadhar" class="form-control" placeholder="XXXX XXXX XXXX" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="pan">PAN</label>
+                <input type="text" id="pan" name="pan" class="form-control" placeholder="ABCDE1234F" required>
+            </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+            <div class="form-group">
+                <label for="blood">Blood Group</label>
+                <input type="text" id="blood" name="blood" class="form-control" placeholder="O+" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="phone">Phone Number</label>
+                <input type="text" id="phone" name="phone" class="form-control" placeholder="+91 XXXXX XXXXX">
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="emergency">Emergency Contact</label>
+            <input type="text" id="emergency" name="emergency" class="form-control" placeholder="Name - Phone">
+        </div>
+        
+        <button type="submit" class="btn-primary" style="margin-top: 10px;">
+            <i class="fa-solid fa-user-check"></i> Register to Database
+        </button>
+    </form>
+</div>
+{% endblock %}

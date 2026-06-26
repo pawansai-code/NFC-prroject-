@@ -1,0 +1,99 @@
+{% extends 'nfc_app/base.html' %}
+{% load static %}
+
+{% block title %}NFC Identity Management - Home{% endblock %}
+{% block page_title %}Dashboard Overview{% endblock %}
+
+{% block extra_css %}
+<style>
+    .welcome-container {
+        text-align: center;
+        padding: 4rem 2rem;
+    }
+    
+    .logo-icon {
+        font-size: 4rem;
+        color: var(--primary-color);
+        margin-bottom: 1.5rem;
+        background: linear-gradient(135deg, #4F46E5 0%, #06B6D4 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    .welcome-title {
+        font-size: 2.5rem;
+        margin-bottom: 1rem;
+        font-weight: 700;
+    }
+
+    .welcome-subtitle {
+        color: var(--text-muted);
+        font-size: 1.1rem;
+        margin-bottom: 3rem;
+        max-width: 600px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .quick-actions {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 1.5rem;
+        max-width: 800px;
+        margin: 0 auto;
+    }
+
+    .action-card {
+        background-color: var(--bg-color);
+        border: 1px solid var(--border-color);
+        border-radius: 12px;
+        padding: 2rem;
+        text-align: center;
+        text-decoration: none;
+        color: var(--text-main);
+        transition: all 0.3s ease;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 1rem;
+    }
+
+    .action-card i {
+        font-size: 2rem;
+        color: var(--primary-color);
+    }
+
+    .action-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        border-color: var(--primary-color);
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="welcome-container">
+    <i class="fa-solid fa-id-card logo-icon"></i>
+    <h1 class="welcome-title">Welcome to NFC Admin</h1>
+    <p class="welcome-subtitle">A powerful platform to seamlessly register, manage, and scan targeted subjects using modern NFC technology.</p>
+
+    <div class="quick-actions">
+        <a href="{% url 'register' %}" class="action-card">
+            <i class="fa-solid fa-user-plus"></i>
+            <h3>New Subject</h3>
+            <p style="color: var(--text-muted); font-size: 0.85rem;">Enrol new individuals to the database</p>
+        </a>
+        <a href="{% url 'read' %}" class="action-card">
+            <i class="fa-solid fa-wifi"></i>
+            <h3>Scan Tags</h3>
+            <p style="color: var(--text-muted); font-size: 0.85rem;">Read hardware token payloads</p>
+        </a>
+        <a href="{% url 'user_list' %}" class="action-card">
+            <i class="fa-solid fa-server"></i>
+            <h3>Live Stats</h3>
+            <p style="color: var(--text-muted); font-size: 0.85rem;">Monitor real-time recorded entries</p>
+        </a>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,54 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Registered Users</title>
+    <link rel="stylesheet" href="{% static 'nfc_app/style.css' %}">
+</head>
+
+<body>
+
+    <div class="box">
+
+        <h2>Registered NFC Users</h2>
+
+        <table border="1" width="100%">
+
+            <tr>
+                <th>UID</th>
+                <th>Name</th>
+                <th>Aadhar</th>
+                <th>PAN</th>
+                <th>Blood</th>
+                <th>Phone</th>
+                <th>Emergency</th>
+            </tr>
+
+            {% for user in users %}
+
+            <tr>
+                <td>{{ user.uid }}</td>
+                <td>{{ user.name }}</td>
+                <td>{{ user.aadhar }}</td>
+                <td>{{ user.pan }}</td>
+                <td>{{ user.blood_group }}</td>
+                <td>{{ user.phone }}</td>
+                <td>{{ user.emergency_contact }}</td>
+            </tr>
+
+            {% empty %}
+            <tr>
+                <td colspan="7">No users registered yet.</td>
+            </tr>
+            {% endfor %}
+
+        </table>
+        <br>
+        <a href="{% url 'home' %}"><button>Back to Home</button></a>
+
+    </div>
+
+</body>
+
+</html>

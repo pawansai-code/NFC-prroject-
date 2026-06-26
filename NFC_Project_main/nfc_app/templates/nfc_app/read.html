@@ -1,0 +1,99 @@
+{% extends 'nfc_app/base.html' %}
+
+{% block title %}Read NFC Card{% endblock %}
+{% block page_title %}Scan & Read Data{% endblock %}
+
+{% block content %}
+<div class="modern-form" style="text-align: center;">
+    
+    <div style="margin-bottom: 2rem;">
+        <i class="fa-solid fa-satellite-dish" style="font-size: 3rem; color: var(--secondary-color); animation: pulse 2s infinite;"></i>
+        <h2 style="margin-top: 15px; font-weight: 500;">Awaiting NFC Scan</h2>
+        <p style="color: var(--text-muted); font-size: 0.9rem;">Present card to the reader or manually enter UID</p>
+    </div>
+
+    <div class="form-group" style="text-align: left;">
+        <div style="display: flex; gap: 10px;">
+            <input type="text" id="uid" class="form-control" placeholder="Enter captured UID..." style="flex: 1;">
+            <button onclick="readCard()" class="btn-primary" style="width: auto;">
+                <i class="fa-solid fa-magnifying-glass"></i> Scan
+            </button>
+        </div>
+    </div>
+
+    <div id="result" style="margin-top: 30px; text-align: left; display: none;">
+        <!-- Results will be injected here -->
+    </div>
+</div>
+
+{% block extra_js %}
+<script>
+function readCard(){
+    let uid = document.getElementById("uid").value;
+    if(!uid) return;
+    
+    // UI Loading state
+    let resultDiv = document.getElementById("result");
+    resultDiv.style.display = "block";
+    resultDiv.innerHTML = '<div style="text-align: center; color: var(--text-muted);"><i class="fa-solid fa-circle-notch fa-spin"></i> Fetching records from database...</div>';
+    
+    fetch("/scan/" + encodeURIComponent(uid))
+    .then(response => response.json())
+    .then(data => {
+        if(data.error){
+            resultDiv.innerHTML = `
+                <div style="background: rgba(239, 68, 68, 0.1); border: 1px solid #EF4444; border-radius: 12px; padding: 20px; text-align: center;">
+                    <i class="fa-solid fa-triangle-exclamation" style="color: #EF4444; font-size: 2rem; margin-bottom: 10px;"></i>
+                    <h3 style="color: #EF4444; margin: 0;">Subject Not Found</h3>
+                    <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 5px;">This UID is not registered in the database.</p>
+                </div>
+            `;
+        } else {
+            resultDiv.innerHTML = `
+                <div style="background: var(--bg-color); border: 1px solid var(--border-color); border-radius: 12px; padding: 25px;">
+                    <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 20px; border-bottom: 1px solid var(--border-color); padding-bottom: 15px;">
+                        <i class="fa-solid fa-circle-user" style="font-size: 3rem; color: var(--secondary-color);"></i>
+                        <div>
+                            <h3 style="margin: 0; font-size: 1.4rem;">${data.name}</h3>
+                            <span style="color: var(--text-muted); font-size: 0.85rem;"><i class="fa-solid fa-fingerprint"></i> UID: ${uid}</span>
+                        </div>
+                    </div>
+                    
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                        <div>
+                            <div style="color: var(--text-muted); font-size: 0.8rem; text-transform: uppercase;">Aadhar</div>
+                            <div style="font-weight: 500;">${data.aadhar}</div>
+                        </div>
+                        <div>
+                            <div style="color: var(--text-muted); font-size: 0.8rem; text-transform: uppercase;">PAN</div>
+                            <div style="font-weight: 500;">${data.pan}</div>
+                        </div>
+                        <div>
+                            <div style="color: var(--text-muted); font-size: 0.8rem; text-transform: uppercase;">Blood Group</div>
+                            <div style="font-weight: 500; color: #EF4444;">${data.blood} <i class="fa-solid fa-droplet"></i></div>
+                        </div>
+                        <div>
+                            <div style="color: var(--text-muted); font-size: 0.8rem; text-transform: uppercase;">Phone</div>
+                            <div style="font-weight: 500;">${data.phone}</div>
+                        </div>
+                    </div>
+                    
+                    <div style="margin-top: 20px; padding-top: 15px; border-top: 1px dashed var(--border-color);">
+                        <div style="color: var(--text-muted); font-size: 0.8rem; text-transform: uppercase;"><i class="fa-solid fa-truck-medical"></i> Emergency Contact</div>
+                        <div style="font-weight: 500;">${data.emergency}</div>
+                    </div>
+                </div>
+            `;
+        }
+    })
+    .catch(error => {
+        resultDiv.innerHTML = `
+            <div style="background: rgba(239, 68, 68, 0.1); border: 1px solid #EF4444; border-radius: 12px; padding: 20px; text-align: center;">
+                <h3 style="color: #EF4444; margin: 0;">Server Connection Error</h3>
+            </div>
+        `;
+    });
+}
+</script>
+{% endblock %}
+{% endblock %}

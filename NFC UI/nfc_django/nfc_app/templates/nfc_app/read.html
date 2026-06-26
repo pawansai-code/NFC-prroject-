@@ -1,0 +1,83 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Read NFC Card</title>
+    <link rel="stylesheet" href="{% static 'nfc_app/style.css' %}">
+    <script>
+        // Injected by Django to get the base scan URL structure without the UID part
+        const SCAN_URL_BASE = "{% url 'scan' 'PLACEHOLDER' %}".replace('PLACEHOLDER', '');
+    </script>
+</head>
+
+<body>
+
+    <div class="box">
+
+        <h2>Scan NFC Card</h2>
+
+        <input id="uid" placeholder="Enter UID">
+
+        <br><br>
+
+        <button onclick="readCard()">Read</button>
+
+        <div id="result" style="margin-top:20px;font-size:18px;"></div>
+
+    </div>
+
+
+    <script>
+
+        function readCard() {
+
+            let uid = document.getElementById("uid").value
+
+            if (!uid) {
+                document.getElementById("result").innerHTML = "<h3 style='color:red'>Please enter a UID</h3>"
+                return;
+            }
+
+            fetch(SCAN_URL_BASE + uid)
+
+                .then(response => response.json())
+
+                .then(data => {
+
+                    if (data.error) {
+
+                        document.getElementById("result").innerHTML =
+                            "<h3 style='color:red'>User Not Found</h3>"
+
+                    }
+
+                    else {
+
+                        document.getElementById("result").innerHTML =
+
+                            "<b>Name:</b> " + data.name + "<br>" +
+                            "<b>Aadhar:</b> " + data.aadhar + "<br>" +
+                            "<b>PAN:</b> " + data.pan + "<br>" +
+                            "<b>Blood:</b> " + data.blood + "<br>" +
+                            "<b>Phone:</b> " + data.phone + "<br>" +
+                            "<b>Emergency:</b> " + data.emergency
+
+                    }
+
+                })
+
+                .catch(error => {
+
+                    document.getElementById("result").innerHTML =
+                        "<h3 style='color:red'>Server Error</h3>"
+
+                })
+
+        }
+
+    </script>
+
+</body>
+
+</html>
